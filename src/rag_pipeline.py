@@ -9,7 +9,7 @@ from src.vector_db import buscar_chunks_relevantes
 
 load_dotenv()
 client = genai.Client( api_key=os.getenv( 'GEMINI_API_KEY') )
-MODELO_LLM = 'gemini-2.0-flash'
+MODELO_LLM = 'gemini-3.8-flash'
 
 PROMPT_SISTEMA = 'Você é um assistente de segurança química de um laboratório de aulas práticas. Responda SOMENTE' \
 'com base no CONTEXTO fornecido abaixo, extraído das Fichas de Dados de Segurança oficiais.' \
