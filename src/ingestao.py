@@ -28,4 +28,4 @@ def carregar_todas_fds( pasta: str ='dados/' ) -> dict:
 
 if __name__ == '__main__':
     docs = carregar_todas_fds()
-    print( f'\nForam carregadas {len( docs ) FDSs.}' )
+    print( f'\nForam carregadas {len( docs )} FDSs.' )

@@ -9,6 +9,8 @@ from src.vector_db import buscar_chunks_relevantes
 
 load_dotenv()
 client = genai.Client( api_key=os.getenv( 'GEMINI_API_KEY') )
+print("VERSÃO GOOGLE GENAI:", __import__("google.genai").genai.__version__)
+print("TEM INTERACTIONS:", hasattr(client, "interactions"))
 MODELO_LLM = 'gemini-3.8-flash'
 
 PROMPT_SISTEMA = 'Você é um assistente de segurança química de um laboratório de aulas práticas. Responda SOMENTE' \
@@ -38,9 +40,9 @@ def responder_pergunta( pergunta: str, top_k: int = 5 ) -> dict:
     chunks = buscar_chunks_relevantes( pergunta, top_k=top_k )
     prompt = montar_prompt( pergunta, chunks )
 
-    resposta = client.models.generate_content( model=MODELO_LLM, contents=prompt )
+    interaction = client.interactions.create( model=MODELO_LLM, input=prompt )
 
-    return { 'resposta': resposta.text, 'fontes': [{'produto': c['produto'], 'secao': c['secao']} for c in chunks]}
+    return { 'resposta': interaction.output_text, 'fontes': [{'produto': c['produto'], 'secao': c['secao']} for c in chunks]}
 
 
 #=========================================================================================

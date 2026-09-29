@@ -27,9 +27,9 @@ def indexar_chunks( chunks: list[dict] ):
         documentos.append( chunk['texto'] )
         metadatas.append( {'produto': chunk['produto'], 'secao': chunk['secao']} )
 
-        colecao.add( ids=idx, embeddings=embeddings, documents=documentos, metadatas=metadatas )
+    colecao.add( ids=idx, embeddings=embeddings, documents=documentos, metadatas=metadatas )
 
-        print( f'{len( chunks )} chunks indexados no ChromaDB' )
+    print( f'{len( chunks )} chunks indexados no ChromaDB' )
 
 
 def buscar_chunks_relevantes( pergunta: str, top_k: int = 5, filtro_produto: str = None) -> list[dict]:

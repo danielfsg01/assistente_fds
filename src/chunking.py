@@ -7,19 +7,29 @@ import re
 pode-se realizar a divisao por secao'''
 
 SECOES_FDS = [
-'IDENTIFICAÇÃO', 'COMPOSIÇÃO', 'IDENTIFICAÇÃO DE PERIGOS', 'PRIMEIROS SOCORROS',
-'MEDIDAS DE COMBATE A INCÊNDIO', 'MEDIDAS DE CONTROLE PARA DERRAMAMENTO',
-'MANUSEIO E ARMAZENAMENTO', 'CONTROLE DE EXPOSIÇÃO', 'PROPRIEDADES FÍSICO-QUÍMICAS',
-'ESTABILIDADE E REATIVIDADE', 'INFORMAÇÕES TOXICOLÓGICAS', 'INFORMAÇÕES ECOLÓGICAS',
-'CONSIDERAÇÕES SOBRE DESTINAÇÃO', 'INFORMAÇÕES SOBRE TRANSPORTE',
-'REGULAMENTAÇÕES', 'OUTRAS INFORMAÇÕES',
+    'Identificação',
+    'Identificação de perigos',
+    'Composição e informações sobre os ingredientes',
+    'Medidas de primeiros-socorros',
+    'Medidas de combate a incêndio',
+    'Medidas de controle para derramamento ou vazamento',
+    'Manuseio e armazenamento',
+    'Controle de exposição e proteção individual',
+    'Propriedades físico-químicas',
+    'Estabilidade e reatividade',
+    'Informações toxicológicas',
+    'Informações ecológicas',
+    'Considerações sobre destinação final',
+    'Informações sobre transporte',
+    'Informações sobre regulamentações',
+    'Outras informações'
 ]
 
 #================================= Funcoes ================================================
 
 def dividir_por_secao( texto: str ) -> list[dict]:
     '''Esta funcao realiza a divisao da FDS pelas 16 secoes padroes que compoem uma FDS '''
-    padrao = r'( \d{1,2}\.\s*(?:' + '|'.join( SECOES_FDS ) + r' )[^\n]*)'
+    padrao = r'(\d{1,2}\.\s*(?:' + '|'.join(SECOES_FDS) + r')[^\n]*)'
     partes = re.split( padrao, texto, flags=re.IGNORECASE ) #flags ignora maiusculas ou minisculas ao comparar
     secoes = []
 
