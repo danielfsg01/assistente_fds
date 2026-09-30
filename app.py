@@ -63,20 +63,18 @@ if pergunta:
                 st.session_state.historico.append( {'papel': 'assistant', 'conteudo': resultado['resposta']} )
 
             except Exception as e:
-                    st.error("Ocorreu um erro:")
-                    st.exception(e)
-                #erro = str(e) 
+                erro = str(e) 
                 
-                #if '503' in erro or 'UNAVAILABLE' in erro:
-                    #mensagem = ( '⚠️ **Serviço temporariamente indisponível.**\n\n'
-                                #'O serviço de inteligência artificial está '
-                                #'temporariamente sobrecarregado. '
-                                #'Por favor, tente novamente em alguns instantes.' )
+                if '503' in erro or 'UNAVAILABLE' in erro:
+                    mensagem = ( '⚠️ **Serviço temporariamente indisponível.**\n\n'
+                                'O serviço de inteligência artificial está '
+                                'temporariamente sobrecarregado. '
+                                'Por favor, tente novamente em alguns instantes.' )
                 
-                #else:
-                    #mensagem = ( '⚠️ **Não foi possível processar sua pergunta.**\n\n'
-                                #'Ocorreu um erro ao consultar o serviço. '
-                                #'Tente novamente em alguns instantes.' )
-                #st.warning(mensagem)
-                #st.session_state.historico.append( { 'papel': 'assistant', 'conteudo': mensagem } )
-#===============================================================================================
+                else:
+                    mensagem = ( '⚠️ **Não foi possível processar sua pergunta.**\n\n'
+                                'Ocorreu um erro ao consultar o serviço. '
+                                'Tente novamente em alguns instantes.' )
+                st.warning(mensagem)
+                st.session_state.historico.append( { 'papel': 'assistant', 'conteudo': mensagem } )
+#==============================================================================================
