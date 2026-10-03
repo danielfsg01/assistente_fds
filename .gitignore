@@ -5,3 +5,4 @@ __pycache__/
 *.pyc
 vector_store/
 .env
+teste_rapido.py
