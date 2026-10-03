@@ -299,6 +299,7 @@ if __name__ == '__main__':
         textos_lote = textos[
             inicio_lote:fim_lote
         ]
+        x
 
         numero_lote = (
             inicio_lote // TAMANHO_LOTE

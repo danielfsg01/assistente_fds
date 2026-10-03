@@ -26,21 +26,19 @@ PROMPT_SISTEMA = 'Você é um assistente de segurança química de um laboratór
 #================================= Funcoes ================================================
 
 def montar_prompt( pergunta: str, chunks: list[dict] ) -> str:
+    ''' Essa funcao monta o input do usuario (contexto + pergunta)'''
     contexto = '\n\n'.join( f'[Produto: {c['produto']} | Seção: {c['secao']}]\n{c['texto']}' for c in chunks )
 
-    return f'''{PROMPT_SISTEMA}
-
+    return f'''
 CONTEXTO: {contexto}
 
-PERGUNTA DO FUNCIONÁRIO: {pergunta}
-
-RESPOSTA:'''
+PERGUNTA DO FUNCIONÁRIO: {pergunta}'''
 
 def responder_pergunta( pergunta: str, top_k: int = 5 ) -> dict:
     chunks = buscar_chunks_relevantes( pergunta, top_k=top_k )
     prompt = montar_prompt( pergunta, chunks )
 
-    interaction = client.interactions.create( model=MODELO_LLM, input=prompt )
+    interaction = client.interactions.create( model=MODELO_LLM, input=prompt, system_instruction=PROMPT_SISTEMA, store=False )
 
     return { 'resposta': interaction.output_text, 'fontes': [{'produto': c['produto'], 'secao': c['secao']} for c in chunks]}
 

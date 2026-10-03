@@ -17,7 +17,7 @@ def extrair_texto_pdf( caminho_pdf: str ) -> str:
 def carregar_todas_fds( pasta: str ='dados/' ) -> dict:
     '''Esta funcao carrega todos os PDF da pasta dados, com as FDSs, e retorna (nome do produto : texto).'''
     documentos = {}
-    for arquivo in Path( pasta ).glob( '*.pdf' ):
+    for arquivo in sorted( Path( pasta ).glob( '*.pdf' ) ):
         nome_produto = arquivo.stem
         texto = extrair_texto_pdf( str( arquivo ) )
         documentos[nome_produto] = texto

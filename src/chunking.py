@@ -29,7 +29,8 @@ SECOES_FDS = [
 
 def dividir_por_secao( texto: str ) -> list[dict]:
     '''Esta funcao realiza a divisao da FDS pelas 16 secoes padroes que compoem uma FDS '''
-    padrao = r'(\d{1,2}\.\s*(?:' + '|'.join(SECOES_FDS) + r')[^\n]*)'
+    nomes = sorted( SECOES_FDS, key=len, reverse=True )
+    padrao = r'(\d{1,2}\.\s*(?:' + '|'.join( nomes ) + r')[^\n]*)'
     partes = re.split( padrao, texto, flags=re.IGNORECASE ) #flags ignora maiusculas ou minisculas ao comparar
     secoes = []
 
@@ -47,7 +48,12 @@ def chunk_por_tamanho( texto: str, tamanho_alvo: int = 450, overlap: int = 60 ) 
     while inicio < len( palavras ):
         fim = inicio + tamanho_alvo
         chunk = ' '.join( palavras[inicio:fim] )
-        chunks.append( chunk )
+        if chunk.strip():
+            chunks.append( chunk )
+        # evita que o ultimo chunk so com overlap repetido
+        if fim >= len ( palavras ):
+            break
+
         inicio += tamanho_alvo - overlap
     return chunks
 
@@ -59,15 +65,17 @@ def gerar_chunks_fds( nome_produto : str, texto: str) -> list[dict]:
         secoes = [{'titulo': 'Documento completo', 'conteudo': texto}]
 
     chunks_finais = []
+    contador = 0
     for secao in secoes:
-        sub_chunks = chunk_por_tamanho( secao['conteudo'] )
-        for idx, sub in enumerate( sub_chunks ):
+        for sub in chunk_por_tamanho( secao['conteudo'] ):
             chunks_finais.append({
                 'produto': nome_produto,
                 'secao' : secao['titulo'],
                 'texto': sub,
                 'id': f'{nome_produto}__{secao["titulo"][:20]}__{idx}'.replace(' ', '_')
             })
+
+            contador += 1
 
     return chunks_finais
 

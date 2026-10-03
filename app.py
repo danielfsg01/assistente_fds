@@ -21,8 +21,8 @@ st.markdown(
     .stApp {{
         background-image:
             linear-gradient(
-                rgba(0, 0, 0, 0.55),
-                rgba(0, 0, 0, 0.55)
+                rgba(0, 0, 0, 0.75),
+                rgba(0, 0, 0, 0.75)
             ),
             url('data:image/jpeg;base64,{imagem}');
 
