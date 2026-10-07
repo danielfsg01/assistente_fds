@@ -4,7 +4,7 @@
 
 from src.ingestao import carregar_todas_fds
 from src.chunking import gerar_chunks_fds
-from src.vectordb import indexar_chunks
+from src.vector_db import indexar_chunks
 
 #================================= Funcoes ================================================
 
