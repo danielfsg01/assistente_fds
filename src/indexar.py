@@ -9,7 +9,7 @@ from src.vector_db import indexar_chunks
 #================================= Funcoes ================================================
 
 def main():
-    documentos = carregar_todas_fds('dados/fds_pdf')
+    documentos = carregar_todas_fds('dados')
 
     todos_chunks = []
     for nome_produto, texto in documentos.items():

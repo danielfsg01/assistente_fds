@@ -69,10 +69,10 @@ def gerar_chunks_fds( nome_produto : str, texto: str) -> list[dict]:
     for secao in secoes:
         for sub in chunk_por_tamanho( secao['conteudo'] ):
             chunks_finais.append({
+                'id': f'{nome_produto}__{contador}',
                 'produto': nome_produto,
                 'secao' : secao['titulo'],
                 'texto': sub,
-                'id': f'{nome_produto}__{secao["titulo"][:20]}__{idx}'.replace(' ', '_')
             })
 
             contador += 1
