@@ -108,3 +108,8 @@ Execute sempre **a partir da raiz do projeto**, porque os caminhos `vector_store
 - **O assistente responde apenas com o que está nas fichas.** Ele é uma ferramenta de consulta rápida e **não substitui** a leitura da FDS completa nem a orientação do responsável técnico pela segurança química. Em emergências, siga os procedimentos oficiais do laboratório.
 - **Dependência de serviço externo.** O app precisa de acesso à API do Gemini. Em caso de indisponibilidade (erro 503), ele mostra uma mensagem pedindo para tentar novamente.
 - Cada pergunta é tratada de forma independente: o assistente não usa o histórico da conversa para interpretar perguntas de acompanhamento.
+
+## 8) Próximos passos
+
+- **Adicionar mais FDSs** de produtos químicos.
+- **Fazer o deploy** do assistente.
