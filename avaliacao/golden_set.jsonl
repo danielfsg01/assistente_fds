@@ -1,0 +1,12 @@
+#================================== Perguntas =======================================
+
+{'id': 'q001', 'pergunta': 'Quais EPIs devo usar com o ácido nítrico?', 'relevantes': [{'produto': 'fds_solucao_acido_nitrico', 'secao': 8}], 'resposta_esperada': '(copie o trecho da seção 8 da FDS)', 'tipo': 'direta'}
+{'id': 'q002', 'pergunta': 'O que fazer se a acetona atingir os olhos?', 'relevantes': [], 'resposta_esperada': ', 'tipo': 'fora_do_escopo'}
+{'id': 'q003', 'pergunta': 'Quais produtos são incompatíveis com o ácido sulfâmico?', 'relevantes': [{'produto': 'fds_acido_sulfanico', 'secao': 10}, {'produto': 'fds_acido_sulfanico', 'secao': 10}], 'resposta_esperada': '(copie o trecho da seção 10 da FDS)', 'tipo': 'direta'}
+{'id': 'q004', 'pergunta': 'Qual o preço do litro de EDTA?', 'relevantes': [], 'resposta_esperada': ', 'tipo': 'fora_do_escopo'}
+{'id': 'q005', 'pergunta': 'Qual é a forma correta de armazenar o ácido sulfúrico?', 'relevantes': [{'produto': 'fds_solucao_acido_sulfurico', 'secao': 7}], 'resposta_esperada': '(copie o trecho da seção 7 da FDS)', 'tipo': 'direta'}
+{'id': 'q006', 'pergunta': 'Quais EPIs devo usar com o EDTA?', 'relevantes': [{'produto': 'fds_solucao_EDTA', 'secao': 8}], 'resposta_esperada': '(copie o trecho da seção 8 da FDS)', 'tipo': 'direta'}
+{'id': 'q007', 'pergunta': 'Quais são a identificação de perigos para a amônia?', 'relevantes': [{'produto': 'fds_solucao_amonia', 'secao': 2}], 'resposta_esperada': '(copie o trecho da seção 2 da FDS)', 'tipo': 'direta'}
+{'id': 'q008', 'pergunta': 'Quais são as medidas de primeiros-socorros para o Fluoreto?', 'relevantes': [{'produto': 'fds_solucao_acido_nitrico', 'secao': 4}], 'resposta_esperada': '(copie o trecho da seção 4 da FDS)', 'tipo': 'direta'}
+{'id': 'q009', 'pergunta': 'Qual a composição da solução buffer de cloro total?', 'relevantes': [{'produto': 'fds_buffer_cloro_total', 'secao': 3}], 'resposta_esperada': '(copie o trecho da seção 3 da FDS)', 'tipo': 'direta'}
+{'id': 'q010', 'pergunta': 'Quais EPIs devo usar a fenolftaleína e quais são as medidas de primeiros-socorros?', 'relevantes': [{'produto': 'fds_fenolftaleina', 'secao': 4}], 'resposta_esperada': '(copie os trechos das seções 4 e 8 da FDS)', 'tipo': 'multi-secao'}
