@@ -38,11 +38,11 @@ def avaliar( caminho: str = 'avaliacao/golden_set.jsonl' ) -> dict:
         for k in KS:
             resumo[f'hit@{k}'].append( 1 if any( rel[:k] ) else 0 )
 
-        primeiro = next( ( i  1 for i, r in enumerate( rel ) if r ), None )
+        primeiro = next( ( i + 1 for i, r in enumerate( rel ) if r ), None )
         resumo['mrr'].append( 1 / primeiro if primeiro else 0 )
 
-        dcg = sum( r / math.log2( i  2 ) for i, r in enumerate( rel[:5] ) )
-        ideal = sum( 1 / math.log2( i  2 ) for i in range( min( len( alvos ), 5 ) ) )
+        dcg = sum( r / math.log2( i + 2 ) for i, r in enumerate( rel[:5] ) )
+        ideal = sum( 1 / math.log2( i + 2 ) for i in range( min( len( alvos ), 5 ) ) )
         resumo['ndcg@5'].append( dcg / ideal )
 
     return {nome: round( sum( v ) / len( v ), 3 ) for nome, v in resumo.items() if v}
