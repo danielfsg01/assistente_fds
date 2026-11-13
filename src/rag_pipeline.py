@@ -31,12 +31,10 @@ MENSAGEM_SEM_RESPOSTA = ( 'A informação não foi encontrada nas FDS disponíve
 
 def montar_prompt( pergunta: str, chunks: list[dict] ) -> str:
     ''' Essa funcao monta o input do usuario (contexto + pergunta)'''
-    contexto = '\n\n'.join( f'[Produto: {c['produto']} | Seção: {c['secao']}]\n{c['texto']}' for c in chunks )
+    contexto = '\n\n'.join( 
+        f'[Produto: {c['produto']} | Seção: {c['secao']}]\n{c['texto']}' for c in chunks )
 
-    return f'''
-CONTEXTO: {contexto}
-
-PERGUNTA DO FUNCIONÁRIO: {pergunta}'''
+    return f'''CONTEXTO: {contexto}\n\nPERGUNTA DO FUNCIONÁRIO: {pergunta}'''
 
 def responder_pergunta( pergunta: str, top_k: int = 5 ) -> dict:
     chunks = buscar_chunks_relevantes( pergunta, top_k=top_k )

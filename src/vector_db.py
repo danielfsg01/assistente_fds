@@ -1,21 +1,6 @@
 #=============================== Bibliotecas ============================================
 
 import chromadb
-from src.embeddings import gerar_embedding
-
-#=========================================================================================
-
-CAMINHO_DB = 'vector_store'
-NOME_COLECAO = 'fdss'
-
-client_chroma = chromadb.PersistentClient( path = CAMINHO_DB )
-colecao = client_chroma.get_or_create_collection( name=NOME_COLECAO )
-
-#================================= Funcoes ================================================
-
-#=============================== Bibliotecas ============================================
-
-import chromadb
 from src.embeddings import gerar_embedding, gerar_embedding_em_lote
 
 #=========================================================================================
@@ -27,6 +12,10 @@ client_chroma = chromadb.PersistentClient( path = CAMINHO_DB )
 colecao = client_chroma.get_or_create_collection( name=NOME_COLECAO )
 
 #================================= Funcoes ================================================
+
+def texto_para_embedding( c: dict ) -> str:
+    '''Esta funcao faz com que o vetor passe a conhecer o produto e a secao, nao apenas o texto'''
+    return f'Produto: {c['produto']}\nSeção: {c['secao']}\n\n{c['texto']}'
 
 def indexar_chunks( chunks: list[dict], limpar: bool = True ):
     '''Esta função recebe a lista de chunks, gera os embeddings (em lotes) e grava no ChromaDB'''
@@ -62,7 +51,5 @@ def buscar_chunks_relevantes( pergunta: str, top_k: int = 5, filtro_produto: str
         chunks_encontrados.append( {'texto': texto, 'produto': meta['produto'], 'secao': meta['secao'], 'distancia': distancia} )
 
     return chunks_encontrados
-
-#=========================================================================================
 
 #=========================================================================================
