@@ -9,7 +9,7 @@ CAMINHO_DB = 'vector_store'
 NOME_COLECAO = 'fdss'
 
 client_chroma = chromadb.PersistentClient( path = CAMINHO_DB )
-colecao = client_chroma.get_or_create_collection( name=NOME_COLECAO )
+colecao = client_chroma.get_or_create_collection( name=NOME_COLECAO, metadata={'hnsw:space': 'cosine'} )
 
 #================================= Funcoes ================================================
 
@@ -24,7 +24,8 @@ def indexar_chunks( chunks: list[dict], limpar: bool = True ):
         return
 
     textos = [c['texto'] for c in chunks]
-    embeddings = gerar_embedding_em_lote( textos, tipo_tarefa='RETRIEVAL_DOCUMENT' )
+    textos_embedding = [texto_para_embedding( c ) for c in chunks]
+    embeddings = gerar_embedding_em_lote( textos_embedding, tipo_tarefa='RETRIEVAL_DOCUMENT' )
 
     # Só limpa depois de ter todos os embeddings: se a API falhar, o banco antigo continua intacto
     if limpar and colecao.count() > 0:
