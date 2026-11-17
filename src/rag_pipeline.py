@@ -27,6 +27,8 @@ consultar o responsável técnico pela segurança dos produtos químicos.
 MENSAGEM_SEM_RESPOSTA = ( 'A informação não foi encontrada nas FDS disponíveis.'
                           'Consulte o responsável técnico pela segurança dos produtos químicos.' )
 
+LIMIAR_DISTANCIA = 0.262
+
 #================================= Funcoes ================================================
 
 def montar_prompt( pergunta: str, chunks: list[dict] ) -> str:
@@ -36,13 +38,21 @@ def montar_prompt( pergunta: str, chunks: list[dict] ) -> str:
 
     return f'''CONTEXTO: {contexto}\n\nPERGUNTA DO FUNCIONÁRIO: {pergunta}'''
 
-def responder_pergunta( pergunta: str, top_k: int = 5 ) -> dict:
-    chunks = buscar_chunks_relevantes( pergunta, top_k=top_k )
+def recuperar( pergunta: str, top_k: int = 5 ) -> list[dict]:
+    '''Esta funcao busca os trechos das perguntas'''
+    return buscar_chunks_relevantes( pergunta, top_k=top_k )
+
+def responder_pergunta( pergunta: str, top_k: int = 5, limiar: float | None = LIMIAR_DISTANCIA ) -> dict:
+    chunks = recuperar( pergunta, top_k=top_k )
+
+    if not chunks or ( limiar is not None and chunks[0]['distancia'] > limiar ):
+        return{'resposta': MENSAGEM_SEM_RESPOSTA, 'fontes': [], 'chunks': chunks}
+    
     prompt = montar_prompt( pergunta, chunks )
 
     interaction = client.interactions.create( model=MODELO_LLM, input=prompt, system_instruction=PROMPT_SISTEMA, store=False )
 
-    return { 'resposta': interaction.output_text, 'fontes': [{'produto': c['produto'], 'secao': c['secao']} for c in chunks]}
+    return { 'resposta': interaction.output_text, 'fontes': [{'produto': c['produto'], 'secao': c['secao']} for c in chunks], 'chunks': chunks}
 
 
 #=========================================================================================

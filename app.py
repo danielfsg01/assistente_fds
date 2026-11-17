@@ -57,9 +57,11 @@ if pergunta:
                 resultado = responder_pergunta( pergunta, top_k=5 )
                 st.markdown( resultado['resposta'] )
 
-                if resultado['fontes']:
-                    fontes_texto = ', '.join( f'{f['produto']} ({f['secao']})' for f in resultado['fontes'] )
-                    st.caption( f'■ Fontes consultadas: {fontes_texto}' )
+                if resultado['chunks']:
+                    with st.expander( 'Ver trechos recuperados' ):
+                        for c in resultado['chunks']:
+                            st.markdown( f'**{c['produto']} · {c['secao']}** (distância {c['distancia']:.2f})' )
+                            st.text( c['texto'][:600] )
                 st.session_state.historico.append( {'papel': 'assistant', 'conteudo': resultado['resposta']} )
 
             except Exception as e:
