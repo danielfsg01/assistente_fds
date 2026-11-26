@@ -17,26 +17,34 @@ Pergunta ──► embedding da pergunta ──► busca dos top-k trechos ◄�
 
 1. **Ingestão:** o `pdfplumber` extrai o texto de cada PDF.
 2. **Chunking:** o texto é dividido pelas 16 seções padrão da FDS (ABNT NBR 14725). Seções longas são subdivididas em trechos de 450 palavras com 60 de sobreposição (overlap). Se nenhuma seção for detectada, o documento é dividido apenas por tamanho.
-3. **Embeddings:** cada trecho vira um vetor com o modelo `gemini-embedding-001`.
+3. **Embeddings:** cada trecho vira um vetor com o modelo gemini-embedding-001. O texto enviado ao modelo leva o prefixo `Produto: ... / Seção: ...`, para que a seção 8 (EPIs) de um produto não fique idêntica à de outro. O texto guardado no banco continua puro.
 4. **Banco vetorial:** os vetores são salvos no ChromaDB (pasta `vector_store/`), junto com os metadados `produto` e `secao`.
 5. **Resposta:** a pergunta é convertida em vetor, os 5 trechos mais próximos são recuperados e o `gemini-3.8-flash` responde seguindo regras de segurança (não inventar informações, citar produto e seção, indicar o responsável técnico quando a resposta não está nas fichas).
+6. **Abstenção:** se um limiar de distância estiver definido (`LIMIAR_DISTANCIA` em `src/rag_pipeline.py`) e o melhor trecho estiver mais longe que ele, o assistente responde que a informação não foi encontrada sem chamar o modelo. O limiar vem desativado (`None`) até ser calibrado com `calibrar_limiar.py`.
+7. **Transparência:** o app mostra, em "Ver trechos recuperados", os trechos usados na resposta e a distância de cada um.
 
 ## 2) Estrutura do projeto
 
 ```
 assistente_fds/
-├── app.py               # interface Streamlit
-├── indexar.py           # lê os PDFs e (re)cria o banco vetorial
+├── app.py                        # interface Streamlit
+├── indexar.py                    # lê os PDFs e (re)cria o banco vetorial
+├── avaliar_retrieval.py          # Hit@k, MRR e nDCG@5 sobre o golden set
+├── avaliar_respostas.py          # fidelidade (LLM como juiz), citação, números e abstenção
+├── calibrar_limiar.py            # sugere o limiar de abstenção a partir do golden set
+├── avaliacao/
+│   ├── golden_set.jsonl.py       # perguntas de referência (em construção)
+│   ├── diagnostico_retrievalo.py # resultado das perguntas de referência (em construção)
 ├── src/
-│   ├── ingestao.py      # extração de texto dos PDFs
-│   ├── chunking.py      # divisão por seção e por tamanho
-│   ├── embeddings.py    # geração de embeddings (individual e em lote)
-│   ├── vector_db.py     # ChromaDB: indexar e buscar
-│   └── rag_pipeline.py  # monta o prompt e chama o Gemini
-├── dados/               # PDFs das FDSs
+│   ├── ingestao.py               # extração de texto dos PDFs
+│   ├── chunking.py               # divisão por seção e por tamanho
+│   ├── embeddings.py             # geração de embeddings (individual e em lote)
+│   ├── vector_db.py              # ChromaDB: indexar e buscar
+│   └── rag_pipeline.py           # monta o prompt e chama o Gemini
+├── dados/                        # PDFs das FDSs
 ├── image/
-│   └── laboratorio.jpg  # imagem de fundo do app
-├── vector_store/        # banco vetorial (gerado automaticamente)
+│   └── laboratorio.jpg           # imagem de fundo do app
+├── vector_store/                 # banco vetorial (gerado automaticamente)
 ├── .env            
 └── README.md
 ```
@@ -111,5 +119,7 @@ Execute sempre **a partir da raiz do projeto**, porque os caminhos `vector_store
 
 ## 8) Próximos passos
 
+- **Ampliar o golden set** (meta de 40 a 60 perguntas, incluindo fora do escopo, ambíguas).
+- **Rodar** o `avaliar_respostas.py`, calibrar o juiz com base na conferência manual e fazer a tabela de resultados.
 - **Adicionar mais FDSs** de produtos químicos.
 - **Fazer o deploy** do assistente.
